@@ -1,10 +1,7 @@
 import { defineMain } from '@storybook/react-vite/node';
 
 export default defineMain({
-  "stories": [
-    "../src/**/*.mdx",
-    "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"
-  ],
+  stories: ['../src/components/**/*.stories.@(ts|tsx)'],
   "addons": [
     "@chromatic-com/storybook",
     "@storybook/addon-vitest",
