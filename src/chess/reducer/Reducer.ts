@@ -1,4 +1,4 @@
-import type { Move, Position } from 'chessops'
+import type { Move } from 'chessops'
 import type { Game, PgnNodeData } from 'chessops/pgn'
 
 import type { ChessState } from '../State';
@@ -6,13 +6,14 @@ import type { ChessPath } from '../Path';
 
 import select from './select.ts'
 import addMove from './addMove.ts';
+import { addGame, addGames } from './addGame.ts';
 
 export type ChessAction =
   | { action: 'select', to: ChessPath }
 
   | { action: 'addMove', move: Move }
   | { action: 'addGame', game: Game<PgnNodeData> }
-  | { action: 'addPosition', position: Position }
+  | { action: 'addGames', games: Game<PgnNodeData>[] }
 
   | { action: 'trim', from: ChessPath, to?: 'start' | 'end' }
   | { action: 'reorder', toIndex: number }
@@ -28,6 +29,8 @@ export function chessReducer(state: ChessState, action: ChessAction): ChessState
   switch (action.action) {
     case 'select': return select(state, action);
     case 'addMove': return addMove(state, action);
+    case 'addGame': return addGame(state, action);
+    case 'addGames': return addGames(state, action);
 
     default: return state;
   }
