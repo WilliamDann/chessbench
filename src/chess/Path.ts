@@ -1,11 +1,9 @@
 import type { Node, Game, PgnNodeData } from 'chessops/pgn'
 import type { Position } from 'chessops'
-import type { ChessState } from './Reducer'
+import type { ChessState } from './State'
 
 import { startingPosition } from 'chessops/pgn'
 import { parseSan } from 'chessops/san'
-import { useMemo } from 'react';
-import { useChessState } from '../context/Context'
 
 /**
  * a ChessPath refers to a position in a game after a series of moves.
@@ -76,19 +74,4 @@ export function getSelectedPosition(position: Position, node: Node<PgnNodeData>,
   position.play(move);
 
   return getSelectedPosition(position, child, path.slice(1));
-}
-
-/** react hook for the currently selected chess game */
-export default function useSelected(): Selected {
-  const state = useChessState();
-
-  return useMemo(
-    () => {
-      const { position: start, game } = getSelectedGame(state);
-      const { node, position } = getSelectedPosition(start, game.moves, state.cursor.slice(1));
-
-      return { game, position, node }
-    },
-    [state]
-  )
 }

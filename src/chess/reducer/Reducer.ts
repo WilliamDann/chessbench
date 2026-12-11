@@ -1,11 +1,6 @@
 
 import type { Move } from 'chessops';
-import type { Game, PgnNodeData } from 'chessops/pgn'
-
-export type ChessState = {
-  pgn: Game<PgnNodeData>[];
-  cursor: number[];
-}
+import type { ChessState } from '../State';
 
 export type ChessAction =
   | { type: 'select', path: number[] }
