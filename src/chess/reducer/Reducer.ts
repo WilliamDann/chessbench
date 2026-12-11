@@ -1,16 +1,34 @@
+import type { Move, Position } from 'chessops'
+import type { Game, PgnNodeData } from 'chessops/pgn'
 
-import type { Move } from 'chessops';
 import type { ChessState } from '../State';
+import type { ChessPath } from '../Path';
+
+import select from './select.ts'
+import addMove from './addMove.ts';
 
 export type ChessAction =
-  | { type: 'select', path: number[] }
-  | { type: 'add', move: Move }
-  | { type: 'remove', from: number[], to: 'left' | 'right' }
+  | { action: 'select', to: ChessPath }
+
+  | { action: 'addMove', move: Move }
+  | { action: 'addGame', game: Game<PgnNodeData> }
+  | { action: 'addPosition', position: Position }
+
+  | { action: 'trim', from: ChessPath, to?: 'start' | 'end' }
+  | { action: 'reorder', toIndex: number }
+
+  | { action: 'header', key: string, value: string }
+  | { action: 'command', key: string, value: string }
+  | { action: 'comment', value: string }
+
+export type ChessActionOf<T extends ChessAction['action']> =
+  Extract<ChessAction, { action: T }>;
 
 export function chessReducer(state: ChessState, action: ChessAction): ChessState {
-  switch (action.type) {
-    case 'select': return state
-    case 'add': return state
-    case 'remove': return state
+  switch (action.action) {
+    case 'select': return select(state, action);
+    case 'addMove': return addMove(state, action);
+
+    default: return state;
   }
 }

@@ -13,7 +13,7 @@ import { parseSan } from 'chessops/san'
  *
  * for a pgn containing:
  * 1. e4 e5 (1...c5 2. Nc3) 2. Nf3 Nc6 *
- * 1. d4 d5 2. Nf6 Nf6 *
+ * 1. d4 d5 2. Nf3 Nf6 *
  *
  * value             position
  * [0]              starting position for the first game
@@ -74,4 +74,12 @@ export function getSelectedPosition(position: Position, node: Node<PgnNodeData>,
   position.play(move);
 
   return getSelectedPosition(position, child, path.slice(1));
+}
+
+/** gets the selected game, position, and node */
+export function getSelected(state: ChessState): Selected {
+  const { position: start, game } = getSelectedGame(state);
+  const { node, position } = getSelectedPosition(start, game.moves, state.cursor.slice(1));
+
+  return { game, position, node }
 }
