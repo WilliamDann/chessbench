@@ -7,6 +7,7 @@ import type { ChessPath } from '../Path';
 import select from './select.ts'
 import addMove from './addMove.ts';
 import { addGame, addGames } from './addGame.ts';
+import removeGame from './removeGame.ts';
 import trim from './trim.ts';
 import reorder from './reorder.ts';
 import header from './header.ts';
@@ -18,6 +19,7 @@ export type ChessAction =
   | { action: 'addMove', move: Move }
   | { action: 'addGame', game: Game<PgnNodeData> }
   | { action: 'addGames', games: Game<PgnNodeData>[] }
+  | { action: 'removeGame', gameIndex: number }
 
   | { action: 'trim', to?: 'start' | 'end' }
   | { action: 'reorder', toIndex: number }
@@ -35,6 +37,7 @@ export function chessReducer(state: ChessState, action: ChessAction): ChessState
     case 'addMove': return addMove(state, action);
     case 'addGame': return addGame(state, action);
     case 'addGames': return addGames(state, action);
+    case 'removeGame': return removeGame(state, action);
 
     case 'trim': return trim(state, action);
     case 'reorder': return reorder(state, action);
