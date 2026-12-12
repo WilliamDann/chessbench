@@ -49,7 +49,7 @@ function trimAfter(state: ChessState): ChessState {
   return state;
 }
 
-/** reducer function for appending a move to chess state */
+/** reducer function for removing moves from chess state */
 export default function trim(state: ChessState, action: ChessActionOf<'trim'>): ChessState {
   switch (action.to) {
     case 'start': return trimBefore(state)

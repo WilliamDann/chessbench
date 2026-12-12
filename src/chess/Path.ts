@@ -83,3 +83,8 @@ export function getSelected(state: ChessState): Selected {
 
   return { game, position, node }
 }
+
+/** gets a given path from state */
+export function getPath(state: ChessState, path: ChessPath): Selected {
+  return getSelected({ ...state, cursor: path })
+}

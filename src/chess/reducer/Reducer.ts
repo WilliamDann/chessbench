@@ -8,6 +8,7 @@ import select from './select.ts'
 import addMove from './addMove.ts';
 import { addGame, addGames } from './addGame.ts';
 import trim from './trim.ts';
+import reorder from './reorder.ts';
 
 export type ChessAction =
   | { action: 'select', to: ChessPath }
@@ -33,6 +34,7 @@ export function chessReducer(state: ChessState, action: ChessAction): ChessState
     case 'addGame': return addGame(state, action);
     case 'addGames': return addGames(state, action);
     case 'trim': return trim(state, action);
+    case 'reorder': return reorder(state, action);
 
     default: return state;
   }
