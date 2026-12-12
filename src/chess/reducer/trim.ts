@@ -14,7 +14,6 @@ function copy(state: ChessState): ChessState {
   return { ...state, pgn: pgnCpy }
 }
 
-
 function trimBefore(state: ChessState): ChessState {
   state = copy(state)
   const { game, node, position } = getSelected(state)
