@@ -62,11 +62,12 @@ test('selects an existing variation instead of adding a duplicate', () => {
   expect(children.map(child => child.data.san)).toEqual(['e5', 'c5'])
 })
 
-test('throws for an illegal move without mutating the input', () => {
+test('ignores an illegal move without mutating the input', () => {
   const state = makeTestState([0], '[Event "Test"]\n\n*')
 
-  expect(() => addMove(state, { action: 'addMove', move: parseUci('e2e5')! }))
-    .toThrow('illegal move')
+  const next = addMove(state, { action: 'addMove', move: parseUci('e2e5')! })
+
+  expect(next).toBe(state)
   expect(state.cursor).toEqual([0])
   expect(state.pgn[0].moves.children).toHaveLength(0)
 })
