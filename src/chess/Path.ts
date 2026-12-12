@@ -49,7 +49,7 @@ export function getSelectedGame(state: ChessState): SelectedGame {
   const game = state.pgn[idx];
 
   if (!game)
-    throw new Error(`invalid ChessPath, game ${idx}does not exist`)
+    throw new Error(`invalid ChessPath, game ${idx} does not exist`)
 
   const position = startingPosition(game.headers)
   if (position.isErr)
