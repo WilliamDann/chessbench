@@ -10,6 +10,7 @@ import { addGame, addGames } from './addGame.ts';
 import trim from './trim.ts';
 import reorder from './reorder.ts';
 import header from './header.ts';
+import comment from './comment.ts';
 
 export type ChessAction =
   | { action: 'select', to: ChessPath }
@@ -22,7 +23,6 @@ export type ChessAction =
   | { action: 'reorder', toIndex: number }
 
   | { action: 'header', key: string, value: string }
-  | { action: 'command', key: string, value: string }
   | { action: 'comment', value: string }
 
 export type ChessActionOf<T extends ChessAction['action']> =
@@ -31,13 +31,15 @@ export type ChessActionOf<T extends ChessAction['action']> =
 export function chessReducer(state: ChessState, action: ChessAction): ChessState {
   switch (action.action) {
     case 'select': return select(state, action);
+
     case 'addMove': return addMove(state, action);
     case 'addGame': return addGame(state, action);
     case 'addGames': return addGames(state, action);
+
     case 'trim': return trim(state, action);
     case 'reorder': return reorder(state, action);
-    case 'header': return header(state, action);
 
-    default: return state;
+    case 'header': return header(state, action);
+    case 'comment': return comment(state, action);
   }
 }
