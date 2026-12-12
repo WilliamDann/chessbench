@@ -64,7 +64,9 @@ export default function Chessground({ fen, config, onMove }: Props) {
 
   return (
     <div className="chessground">
-      <div className="chessground__board" ref={div} />
+      <div className="chessground__stage">
+        <div className="chessground__board" ref={div} />
+      </div>
     </div>
   )
 }
