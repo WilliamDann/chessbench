@@ -1,8 +1,15 @@
+import { ChessContext } from "./chess/Context";
+import Chessboard from "./components/Chessboard";
+
 import "./App.css";
 
 function App() {
   return (
-    <>Hello There!</>
+    <div style={{ width: 600, height: 600 }}>
+      <ChessContext>
+        <Chessboard />
+      </ChessContext>
+    </div >
   );
 }
 

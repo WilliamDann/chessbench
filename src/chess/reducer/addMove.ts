@@ -21,7 +21,7 @@ export default function addMove(state: ChessState, action: ChessActionOf<'addMov
   const { position, node } = getSelected(nextState)
 
   if (!position.isLegal(action.move))
-    throw new Error(`illegal move`)
+    return state;
 
   const san = makeSan(position, action.move)
   let sanIdx = node.children.findIndex(child => child.data.san === san);
