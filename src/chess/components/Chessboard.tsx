@@ -1,5 +1,6 @@
 import type { Move } from "chessops";
 import type { Key, MoveMetadata } from "@lichess-org/chessground/types";
+import type { Config } from "@lichess-org/chessground/config";
 
 import Chessground from "./Chessground";
 import useSelected from "../hooks/useSelected";
@@ -15,11 +16,12 @@ export default function Chessboard() {
   const { addMove } = useChessActions();
 
   const fen = makeFen((position.toSetup()));
-  const config = DefaultConfig;
-
-  if (!config.movable)
-    config.movable = {}
-  config.movable.free = false;
+  const config: Config = {
+    ...DefaultConfig,
+    coordinates: true,
+    ranksPosition: "left",
+    movable: { ...DefaultConfig.movable, free: false },
+  };
 
   const onMove = (from: Key, to: Key, _: MoveMetadata) =>
     addMove({ from: parseSquare(from), to: parseSquare(to) } as Move)
