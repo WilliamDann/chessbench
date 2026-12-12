@@ -14,37 +14,77 @@ function copy(state: ChessState): ChessState {
   return { ...state, pgn: pgnCpy }
 }
 
-/** reducer function for reordering variations in chess state */
-export default function reorder(state: ChessState, action: ChessActionOf<'reorder'>): ChessState {
+type SelectedVariation = {
+  fromIndex: number;
+  parentCursor: number[];
+  siblingCount: number;
+}
+
+function getSelectedVariation(state: ChessState): SelectedVariation | undefined {
   if (state.cursor.length <= 2)
-    return state;
+    return undefined;
 
   const fromIndex = state.cursor[state.cursor.length - 1]!;
   const parentCursor = state.cursor.slice(0, -1);
-  const { node: originalParent } = getPath(state, parentCursor);
+  const { node: parent } = getPath(state, parentCursor);
 
+  if (fromIndex <= 0 || fromIndex >= parent.children.length)
+    return undefined;
+
+  return { fromIndex, parentCursor, siblingCount: parent.children.length };
+}
+
+function promoteVariation(state: ChessState): ChessState {
+  const selected = getSelectedVariation(state);
+  if (!selected)
+    return state;
+
+  const nextState = copy(state);
+  const { node: parent } = getPath(nextState, selected.parentCursor);
+  const variation = parent.children[selected.fromIndex];
+  if (!variation)
+    return state;
+
+  parent.children.splice(selected.fromIndex, 1);
+  parent.children.unshift(variation);
+
+  return {
+    ...nextState,
+    cursor: [...selected.parentCursor, 0],
+  };
+}
+
+function reorderVariation(state: ChessState, toIndex: number): ChessState {
+  const selected = getSelectedVariation(state);
   if (
-    fromIndex <= 0 ||
-    fromIndex >= originalParent.children.length ||
-    !Number.isInteger(action.toIndex) ||
-    action.toIndex < 0 ||
-    action.toIndex >= originalParent.children.length ||
-    action.toIndex === fromIndex
+    !selected ||
+    !Number.isInteger(toIndex) ||
+    toIndex <= 0 ||
+    toIndex >= selected.siblingCount ||
+    toIndex === selected.fromIndex
   ) {
     return state;
   }
 
   const nextState = copy(state);
-  const { node: parent } = getSelected({ ...nextState, cursor: parentCursor });
-  const moved = parent.children[fromIndex];
-  if (!moved)
+  const { node: parent } = getPath(nextState, selected.parentCursor);
+  const variation = parent.children[selected.fromIndex];
+  if (!variation)
     return state;
 
-  parent.children.splice(fromIndex, 1);
-  parent.children.splice(action.toIndex, 0, moved);
+  parent.children.splice(selected.fromIndex, 1);
+  parent.children.splice(toIndex, 0, variation);
 
   return {
     ...nextState,
-    cursor: [...parentCursor, action.toIndex],
+    cursor: [...selected.parentCursor, toIndex],
   };
+}
+
+/** reducer function for reordering variations in chess state */
+export default function reorder(state: ChessState, action: ChessActionOf<'reorder'>): ChessState {
+  if (action.toIndex === 0)
+    return promoteVariation(state);
+
+  return reorderVariation(state, action.toIndex);
 }
