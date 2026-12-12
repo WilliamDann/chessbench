@@ -18,7 +18,10 @@ export default function header(state: ChessState, action: ChessActionOf<'header'
   const nextState = copy(state)
 
   const { game } = getSelected(nextState)
-  game.headers.set(action.key, action.value)
+  if (action.value === undefined)
+    game.headers.delete(action.key)
+  else
+    game.headers.set(action.key, action.value)
 
   return nextState
 }

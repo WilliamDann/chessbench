@@ -46,7 +46,7 @@ export function useChessActions() {
       reorder: (toIndex: number) =>
         dispatch({ action: 'reorder', toIndex }),
 
-      header: (key: string, value: string) =>
+      header: (key: string, value: string | undefined) =>
         dispatch({ action: 'header', key, value }),
       update: (data: Partial<PgnNodeData>) =>
         dispatch({ action: 'update', data }),
