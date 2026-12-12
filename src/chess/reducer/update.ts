@@ -17,18 +17,15 @@ function copy(state: ChessState): ChessState {
   return { ...state, pgn: pgnCopy }
 }
 
-/** reducer function for adding a comment to the selected move */
-export default function comment(state: ChessState, action: ChessActionOf<'comment'>): ChessState {
+/** reducer function for updating data on the selected move */
+export default function update(state: ChessState, action: ChessActionOf<'update'>): ChessState {
   const nextState = copy(state)
   const { node } = getSelected(nextState)
 
   if (!(node instanceof ChildNode))
     return state
 
-  node.data = {
-    ...node.data,
-    comments: [...(node.data.comments ?? []), action.value],
-  }
+  node.data = { ...node.data, ...action.data }
 
   return nextState
 }

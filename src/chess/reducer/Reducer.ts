@@ -11,7 +11,7 @@ import removeGame from './removeGame.ts';
 import trim from './trim.ts';
 import reorder from './reorder.ts';
 import header from './header.ts';
-import comment from './comment.ts';
+import update from './update.ts';
 
 export type ChessAction =
   | { action: 'select', to: ChessPath }
@@ -25,7 +25,7 @@ export type ChessAction =
   | { action: 'reorder', toIndex: number }
 
   | { action: 'header', key: string, value: string }
-  | { action: 'comment', value: string }
+  | { action: 'update', data: Partial<PgnNodeData> }
 
 export type ChessActionOf<T extends ChessAction['action']> =
   Extract<ChessAction, { action: T }>;
@@ -43,6 +43,6 @@ export function chessReducer(state: ChessState, action: ChessAction): ChessState
     case 'reorder': return reorder(state, action);
 
     case 'header': return header(state, action);
-    case 'comment': return comment(state, action);
+    case 'update': return update(state, action);
   }
 }
