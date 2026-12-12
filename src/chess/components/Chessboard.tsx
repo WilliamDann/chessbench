@@ -2,8 +2,8 @@ import type { Move } from "chessops";
 import type { Key, MoveMetadata } from "@lichess-org/chessground/types";
 
 import Chessground from "./Chessground";
-import useSelected from "../chess/hooks/useSelected";
-import { useChessActions } from "../chess/hooks/useChessActions";
+import useSelected from "../hooks/useSelected";
+import { useChessActions } from "../hooks/useChessActions";
 import { DefaultConfig } from "../Configs";
 
 import { parseSquare } from "chessops";

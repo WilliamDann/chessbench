@@ -1,7 +1,10 @@
 import { defineMain } from '@storybook/react-vite/node';
 
 export default defineMain({
-  stories: ['../src/components/**/*.stories.@(ts|tsx)'],
+  stories: [
+    '../src/components/**/*.stories.@(ts|tsx)',
+    '../src/chess/components/**/*.stories.@(ts|tsx)',
+  ],
   "addons": [
     "@storybook/addon-vitest",
     "@storybook/addon-a11y",

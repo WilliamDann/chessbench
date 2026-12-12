@@ -1,5 +1,5 @@
 import { ChessContext } from "./chess/Context";
-import Chessboard from "./components/Chessboard";
+import Chessboard from "./chess/components/Chessboard";
 
 import "./App.css";
 

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fireEvent } from 'storybook/test'
 
-import { ChessContext } from '../chess/Context'
+import { ChessContext } from '../Context'
 import { DefaultConfig } from '../Configs'
 import Chessboard from './Chessboard'
 
