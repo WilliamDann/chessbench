@@ -43,6 +43,12 @@ export function useChessActions() {
 
       trim: (to?: 'start' | 'end') =>
         dispatch({ action: 'trim', to }),
+
+      trimBefore: () =>
+        dispatch({ action: 'trim', to: 'start' }),
+      trimAfter: () =>
+        dispatch({ action: 'trim', to: 'end' }),
+
       reorder: (toIndex: number) =>
         dispatch({ action: 'reorder', toIndex }),
 
