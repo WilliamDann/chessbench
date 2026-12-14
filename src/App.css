@@ -7,5 +7,44 @@ html, body, #root {
 }
 
 body {
+  margin: 0;
   font-family: "Noto Sans Variable", sans-serif;
+}
+
+.app-layout {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  width: min(100%, 1440px);
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: clamp(1rem, 2vw, 2rem);
+}
+
+.board-panel {
+  width: min(100%, calc(100vh - 4rem));
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+.move-tree-panel {
+  min-width: 0;
+  max-height: calc(100vh - 4rem);
+  overflow: auto;
+}
+
+@media (max-width: 760px) {
+  .app-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .board-panel {
+    width: min(100%, calc(100vw - 2rem));
+  }
+
+  .move-tree-panel {
+    max-height: none;
+  }
 }

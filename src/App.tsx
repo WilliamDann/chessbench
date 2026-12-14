@@ -29,12 +29,16 @@ const pgn =
 
 function App() {
   return (
-    <div style={{ width: 600, height: 600 }}>
+    <main className="app-layout">
       <ChessContext pgn={pgn}>
-        <Chessboard />
-        <MoveTree />
+        <section className="board-panel" aria-label="Chess board">
+          <Chessboard />
+        </section>
+        <aside className="move-tree-panel" aria-label="Move tree">
+          <MoveTree />
+        </aside>
       </ChessContext>
-    </div >
+    </main>
   );
 }
 

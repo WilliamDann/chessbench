@@ -17,6 +17,11 @@ const annotatedPgn = `[Event "Move annotation example"]
 
 1. e4! *`
 
+const commentedPgn = `[Event "Move comment example"]
+[Result "*"]
+
+1. e4 {King's pawn opening} *`
+
 const game = parsePgn(pgn)[0]
 if (!game) throw new Error('Expected the Move story PGN to parse')
 
@@ -33,11 +38,18 @@ if (!annotatedGame) throw new Error('Expected the annotated Move story PGN to pa
 const annotatedE4 = annotatedGame.moves.children[0]
 if (!annotatedE4) throw new Error('Expected e4 in the annotated Move story PGN')
 
+const commentedGame = parsePgn(commentedPgn)[0]
+if (!commentedGame) throw new Error('Expected the commented Move story PGN to parse')
+
+const commentedE4 = commentedGame.moves.children[0]
+if (!commentedE4) throw new Error('Expected e4 in the commented Move story PGN')
+
 const moveExamples = {
   e4: { node: e4, path: [0, 0], moveNumber: 1, turn: 'white' as const, showMoveNumber: true },
   e5: { node: e5, path: [0, 0, 0], moveNumber: 1, turn: 'black' as const, showMoveNumber: true },
   c5: { node: c5, path: [0, 0, 1], moveNumber: 1, turn: 'black' as const, showMoveNumber: true },
   annotated: { node: annotatedE4, path: [0, 0], moveNumber: 1, turn: 'white' as const, showMoveNumber: true },
+  commented: { node: commentedE4, path: [0, 0], moveNumber: 1, turn: 'white' as const, showMoveNumber: true },
 }
 
 type MoveExample = keyof typeof moveExamples
@@ -59,7 +71,11 @@ const meta = {
   tags: ['autodocs'],
   args: { ...moveExamples.e4, example: 'e4' },
   render: ({ example }) => {
-    const storyPgn = example === 'annotated' ? annotatedPgn : pgn
+    const storyPgn = example === 'annotated'
+      ? annotatedPgn
+      : example === 'commented'
+        ? commentedPgn
+        : pgn
 
     return (
       <ChessContext pgn={storyPgn}>
@@ -80,7 +96,7 @@ const meta = {
     showMoveNumber: { control: false, description: 'Whether to show the move number label.' },
     example: {
       control: 'select',
-      options: ['e4', 'e5', 'c5', 'annotated'],
+      options: ['e4', 'e5', 'c5', 'annotated', 'commented'],
       description: 'Select a move from the sample PGN.',
     },
   },
@@ -92,6 +108,8 @@ const meta = {
 Renders one numbered SAN move as a clickable control. Move requires a ChessContext provider because clicking it dispatches the supplied path as the current selection.
 
 Its required data is the PGN node, its ChessPath, the move number, and whose turn it is. NAG annotations in node.data.nags are rendered after the SAN as symbols such as !, ?, !!, ??, !?, and ?!; hovering a symbol shows its description.
+
+PGN comments in node.data.comments render beside, but outside, the move button.
 
 MoveTree supplies these values when it recursively renders a complete game; use that component for a full move list. The story wrapper supplies a context and sample move data so each case can be explored on its own.
         `,
@@ -137,5 +155,20 @@ export const AnnotatedMove: Story = {
   args: { example: 'annotated' },
   parameters: {
     docs: { description: { story: 'A PGN NAG annotation is displayed after the move; hover over it for its description.' } },
+  },
+}
+
+export const CommentedMove: Story = {
+  args: { example: 'commented' },
+  parameters: {
+    docs: { description: { story: 'A PGN comment is displayed beside the move, outside the clickable button.' } },
+  },
+  play: async ({ canvasElement }) => {
+    const move = canvasElement.querySelector('button.move')
+    const comment = canvasElement.querySelector('.comment')
+    if (!move || !comment) throw new Error('Expected the move button and comment to render')
+
+    await expect(comment).toHaveTextContent("King's pawn opening")
+    await expect(move.contains(comment)).toBe(false)
   },
 }
