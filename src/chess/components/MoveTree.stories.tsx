@@ -100,10 +100,21 @@ export const WithVariations: Story = {
     },
   },
   play: async ({ canvasElement }) => {
-    const c5 = Array.from(canvasElement.querySelectorAll('.move')).find(move =>
+    const moves = Array.from(canvasElement.querySelectorAll('.move'))
+    const e5 = moves.find(move =>
+      move.textContent?.trim().endsWith('e5'),
+    )
+    const c5 = moves.find(move =>
       move.textContent?.includes('c5'),
     )
-    if (!c5) throw new Error('Expected the Sicilian variation move c5')
+    const c5Line = c5?.closest('.variation')
+    if (!e5 || !c5 || !c5Line)
+      throw new Error('Expected the mainline e5 move and Sicilian variation')
+
+    await expect(c5Line).toHaveTextContent('Nf3')
+    await expect(c5Line).toHaveTextContent('d6')
+    expect(c5Line.parentElement).toBe(e5.parentElement)
+    expect(e5.compareDocumentPosition(c5Line) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 
     fireEvent.click(c5)
 

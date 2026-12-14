@@ -60,21 +60,17 @@ function MoveTreeLine({ node, path, moveNumber, turn, showMoveNumber, variations
         />
       )}
 
-      {childVariations.map((variation, index) =>
-        <MemoMoveTreeVariation
-          key={[...path, index + 1].join(',')}
-          path={[...path, index + 1]}
-          node={variation}
-          {...followingMove}
-          showMoveNumber
-        />
-      )}
-
       {mainlineChild && <MemoMoveTreeLine
         path={[...path, 0]}
         node={mainlineChild}
         {...followingMove}
         showMoveNumber={followingMove.turn === 'white'}
+        variations={childVariations.map((variation, index) => ({
+          node: variation,
+          path: [...path, index + 1],
+          ...followingMove,
+          showMoveNumber: true,
+        }))}
       />}
     </>
   )
