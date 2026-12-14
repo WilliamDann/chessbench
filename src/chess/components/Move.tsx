@@ -7,23 +7,31 @@ import { useChessDispatch } from '../hooks/useChessDispatch';
 
 import './move.css'
 
-type Props = {
+export type MoveProps = {
   node: ChildNode<PgnNodeData>
   path: ChessPath
+  moveNumber: number
+  turn: 'white' | 'black'
+  showMoveNumber: boolean
 }
 
-export function sameProps(a: Props, b: Props) {
-  return a.node === b.node && samePath(a.path, b.path)
+export function sameProps(a: MoveProps, b: MoveProps) {
+  return a.node === b.node &&
+    samePath(a.path, b.path) &&
+    a.moveNumber === b.moveNumber &&
+    a.turn === b.turn &&
+    a.showMoveNumber === b.showMoveNumber
 }
 
-function Move({ node, path }: Props) {
+function Move({ node, path, moveNumber, turn, showMoveNumber }: MoveProps) {
   const dispatch = useChessDispatch();
+  const moveLabel = turn === 'white' ? `${moveNumber}.` : `${moveNumber}...`;
 
   return (
     <div className='move' onClick={() => dispatch({ action: 'select', to: path })}>
-      {node.data.san}
+      {showMoveNumber && <span className='move-number'>{moveLabel}</span>} {node.data.san}
     </div>
   )
 }
 
-export const MemoMove = memo(Move);
+export const MemoMove = memo(Move, sameProps);

@@ -1,0 +1,116 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { parsePgn } from 'chessops/pgn'
+import { expect, fireEvent } from 'storybook/test'
+
+import { ChessContext } from '../Context'
+import { useChessState } from '../hooks/useChessState'
+import { MemoMove } from './Move'
+import type { MoveProps } from './Move'
+
+const pgn = `[Event "Move component examples"]
+[Result "*"]
+
+1. e4 e5 (1... c5) *`
+
+const game = parsePgn(pgn)[0]
+if (!game) throw new Error('Expected the Move story PGN to parse')
+
+const e4 = game.moves.children[0]
+if (!e4) throw new Error('Expected e4 in the Move story PGN')
+
+const e5 = e4.children[0]
+const c5 = e4.children[1]
+if (!e5 || !c5) throw new Error('Expected e5 and c5 in the Move story PGN')
+
+const moveExamples = {
+  e4: { node: e4, path: [0, 0], moveNumber: 1, turn: 'white' as const, showMoveNumber: true },
+  e5: { node: e5, path: [0, 0, 0], moveNumber: 1, turn: 'black' as const, showMoveNumber: true },
+  c5: { node: c5, path: [0, 0, 1], moveNumber: 1, turn: 'black' as const, showMoveNumber: true },
+}
+
+type MoveExample = keyof typeof moveExamples
+type MoveStoryArgs = MoveProps & { example: MoveExample }
+
+function SelectedPath() {
+  const { cursor } = useChessState()
+
+  return (
+    <div aria-live="polite" style={{ padding: '0.75rem 1rem' }}>
+      Selected path: {cursor.join(' → ')}
+    </div>
+  )
+}
+
+const meta = {
+  title: 'Chess/Move',
+  component: MemoMove,
+  tags: ['autodocs'],
+  args: { ...moveExamples.e4, example: 'e4' },
+  render: ({ example }) => (
+    <ChessContext pgn={pgn}>
+      <div style={{ display: 'inline-block', border: '1px solid color-mix(in srgb, CanvasText 18%, transparent)', borderRadius: '0.5rem' }}>
+        <div style={{ padding: '1rem' }}>
+          <MemoMove {...moveExamples[example]} />
+        </div>
+        <SelectedPath />
+      </div>
+    </ChessContext>
+  ),
+  argTypes: {
+    node: { control: false, description: 'The parsed PGN node rendered by this move.' },
+    path: { control: false, description: 'The ChessPath dispatched when this move is clicked.' },
+    moveNumber: { control: false, description: 'The full move number displayed alongside SAN.' },
+    turn: { control: false, description: 'The side that played this move.' },
+    showMoveNumber: { control: false, description: 'Whether to show the move number label.' },
+    example: {
+      control: 'select',
+      options: ['e4', 'e5', 'c5'],
+      description: 'Select a move from the sample PGN.',
+    },
+  },
+  parameters: {
+    layout: 'centered',
+    docs: {
+      description: {
+        component: `
+Renders one numbered SAN move as a clickable control. Move requires a ChessContext provider because clicking it dispatches the supplied path as the current selection.
+
+Its required data is the PGN node, its ChessPath, the move number, and whose turn it is. MoveTree supplies these values when it recursively renders a complete game; use that component for a full move list. The story wrapper supplies a context and sample move data so each case can be explored on its own.
+        `,
+      },
+    },
+  },
+} satisfies Meta<MoveStoryArgs>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const WhiteMove: Story = {
+  args: { example: 'e4' },
+  parameters: {
+    docs: { description: { story: 'A White move displays the move number followed by SAN.' } },
+  },
+}
+
+export const BlackMove: Story = {
+  args: { example: 'e5' },
+  parameters: {
+    docs: { description: { story: 'A Black move uses the ellipsis form of the move number.' } },
+  },
+}
+
+export const VariationMove: Story = {
+  args: { example: 'c5' },
+  parameters: {
+    docs: { description: { story: 'Clicking a variation move dispatches its distinct path.' } },
+  },
+  play: async ({ canvasElement }) => {
+    const move = canvasElement.querySelector('.move')
+    if (!move) throw new Error('Expected the move control to render')
+
+    fireEvent.click(move)
+
+    await expect(canvasElement.querySelector('[aria-live="polite"]'))
+      .toHaveTextContent('Selected path: 0 → 0 → 1')
+  },
+}

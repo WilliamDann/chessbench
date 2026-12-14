@@ -11,6 +11,11 @@
   transition: background-color 120ms ease;
 }
 
+.move-number {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
 .move.selected,
 .move.selected:hover {
   background-color: Highlight;
