@@ -88,3 +88,8 @@ export function getSelected(state: ChessState): Selected {
 export function getPath(state: ChessState, path: ChessPath): Selected {
   return getSelected({ ...state, cursor: path })
 }
+
+/** compare two paths */
+export function samePath(a: ChessPath, b: ChessPath) {
+  return a.length === b.length && a.every((part, i) => part === b[i])
+}

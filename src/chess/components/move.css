@@ -1,0 +1,49 @@
+.move {
+  display: inline-block;
+  padding: 0.125rem 0.25rem;
+
+  cursor: pointer;
+  border-radius: 0.25rem;
+  border: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
+
+  background-color: color-mix(in srgb, CanvasText 5%, Canvas);
+  color: CanvasText;
+  transition: background-color 120ms ease;
+}
+
+.move.selected,
+.move.selected:hover {
+  background-color: Highlight;
+  color: HighlightText;
+}
+
+.move.selected:active {
+  background-color: Highlight;
+  color: HighlightText;
+}
+
+.move:hover {
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.move:active {
+  background-color: color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.nag {
+  font-weight: bold;
+  padding: 0.5rem;
+}
+
+.nag.good {
+  color: green; 
+}
+.nag.bad {
+  color: red;
+}
+.nag.interesting {
+  color: teal;
+}
+.nag.dubious {
+  color: orange;
+}

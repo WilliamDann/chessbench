@@ -1,18 +1,8 @@
 import type { ChessState } from "../State";
 import type { ChessActionOf } from "./Reducer";
 
-import { Box, transform } from 'chessops/pgn'
-import { getPath, getSelected } from "../Path";
-
-/** chessops mutates state, so existing state must be copied for reducer */
-function copy(state: ChessState): ChessState {
-  const current = getSelected(state);
-  const gameCpy = { ...current.game, moves: transform(current.game.moves, new Box(null), (_, data) => data) }
-  const pgnCpy = [...state.pgn]
-  pgnCpy[state.cursor[0]] = gameCpy
-
-  return { ...state, pgn: pgnCpy }
-}
+import { getPath } from "../Path";
+import { copyGamePath } from './copyGamePath'
 
 type SelectedVariation = {
   fromIndex: number;
@@ -39,8 +29,7 @@ function promoteVariation(state: ChessState): ChessState {
   if (!selected)
     return state;
 
-  const nextState = copy(state);
-  const { node: parent } = getPath(nextState, selected.parentCursor);
+  const { state: nextState, node: parent } = copyGamePath(state, selected.parentCursor.slice(1));
   const variation = parent.children[selected.fromIndex];
   if (!variation)
     return state;
@@ -66,8 +55,7 @@ function reorderVariation(state: ChessState, toIndex: number): ChessState {
     return state;
   }
 
-  const nextState = copy(state);
-  const { node: parent } = getPath(nextState, selected.parentCursor);
+  const { state: nextState, node: parent } = copyGamePath(state, selected.parentCursor.slice(1));
   const variation = parent.children[selected.fromIndex];
   if (!variation)
     return state;
