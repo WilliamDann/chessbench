@@ -1,6 +1,7 @@
 .move {
   display: inline-block;
-  padding: 0.125rem 0.25rem;
+  padding: 0.15rem 0.3rem;
+  margin: 0.05rem;
 
   cursor: pointer;
   border-radius: 0.25rem;

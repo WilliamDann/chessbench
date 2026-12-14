@@ -1,4 +1,11 @@
+@import "@fontsource-variable/noto-sans/wght.css";
+@import "@fontsource-variable/noto-sans/wght-italic.css";
+
 html, body, #root {
   width: 100%;
   height: 100%;
+}
+
+body {
+  font-family: "Noto Sans Variable", sans-serif;
 }

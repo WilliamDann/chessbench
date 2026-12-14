@@ -17,8 +17,6 @@
   white-space: pre-wrap;
 }
 
-.mainline {
-  display: inline-block;
+.move-tree > .move {
   font-weight: bold;
-  max-width: 50rem;
 }

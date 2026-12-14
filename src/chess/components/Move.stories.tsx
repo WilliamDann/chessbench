@@ -12,6 +12,11 @@ const pgn = `[Event "Move component examples"]
 
 1. e4 e5 (1... c5) *`
 
+const annotatedPgn = `[Event "Move annotation example"]
+[Result "*"]
+
+1. e4! *`
+
 const game = parsePgn(pgn)[0]
 if (!game) throw new Error('Expected the Move story PGN to parse')
 
@@ -22,10 +27,17 @@ const e5 = e4.children[0]
 const c5 = e4.children[1]
 if (!e5 || !c5) throw new Error('Expected e5 and c5 in the Move story PGN')
 
+const annotatedGame = parsePgn(annotatedPgn)[0]
+if (!annotatedGame) throw new Error('Expected the annotated Move story PGN to parse')
+
+const annotatedE4 = annotatedGame.moves.children[0]
+if (!annotatedE4) throw new Error('Expected e4 in the annotated Move story PGN')
+
 const moveExamples = {
   e4: { node: e4, path: [0, 0], moveNumber: 1, turn: 'white' as const, showMoveNumber: true },
   e5: { node: e5, path: [0, 0, 0], moveNumber: 1, turn: 'black' as const, showMoveNumber: true },
   c5: { node: c5, path: [0, 0, 1], moveNumber: 1, turn: 'black' as const, showMoveNumber: true },
+  annotated: { node: annotatedE4, path: [0, 0], moveNumber: 1, turn: 'white' as const, showMoveNumber: true },
 }
 
 type MoveExample = keyof typeof moveExamples
@@ -46,25 +58,29 @@ const meta = {
   component: MemoMove,
   tags: ['autodocs'],
   args: { ...moveExamples.e4, example: 'e4' },
-  render: ({ example }) => (
-    <ChessContext pgn={pgn}>
-      <div style={{ display: 'inline-block', border: '1px solid color-mix(in srgb, CanvasText 18%, transparent)', borderRadius: '0.5rem' }}>
-        <div style={{ padding: '1rem' }}>
-          <MemoMove {...moveExamples[example]} />
+  render: ({ example }) => {
+    const storyPgn = example === 'annotated' ? annotatedPgn : pgn
+
+    return (
+      <ChessContext pgn={storyPgn}>
+        <div style={{ display: 'inline-block', border: '1px solid color-mix(in srgb, CanvasText 18%, transparent)', borderRadius: '0.5rem' }}>
+          <div style={{ padding: '1rem' }}>
+            <MemoMove {...moveExamples[example]} />
+          </div>
+          <SelectedPath />
         </div>
-        <SelectedPath />
-      </div>
-    </ChessContext>
-  ),
+      </ChessContext>
+    )
+  },
   argTypes: {
-    node: { control: false, description: 'The parsed PGN node rendered by this move.' },
+    node: { control: false, description: 'The parsed PGN node rendered by this move, including any NAG annotations.' },
     path: { control: false, description: 'The ChessPath dispatched when this move is clicked.' },
     moveNumber: { control: false, description: 'The full move number displayed alongside SAN.' },
     turn: { control: false, description: 'The side that played this move.' },
     showMoveNumber: { control: false, description: 'Whether to show the move number label.' },
     example: {
       control: 'select',
-      options: ['e4', 'e5', 'c5'],
+      options: ['e4', 'e5', 'c5', 'annotated'],
       description: 'Select a move from the sample PGN.',
     },
   },
@@ -75,7 +91,9 @@ const meta = {
         component: `
 Renders one numbered SAN move as a clickable control. Move requires a ChessContext provider because clicking it dispatches the supplied path as the current selection.
 
-Its required data is the PGN node, its ChessPath, the move number, and whose turn it is. MoveTree supplies these values when it recursively renders a complete game; use that component for a full move list. The story wrapper supplies a context and sample move data so each case can be explored on its own.
+Its required data is the PGN node, its ChessPath, the move number, and whose turn it is. NAG annotations in node.data.nags are rendered after the SAN as symbols such as !, ?, !!, ??, !?, and ?!; hovering a symbol shows its description.
+
+MoveTree supplies these values when it recursively renders a complete game; use that component for a full move list. The story wrapper supplies a context and sample move data so each case can be explored on its own.
         `,
       },
     },
@@ -112,5 +130,12 @@ export const VariationMove: Story = {
 
     await expect(canvasElement.querySelector('[aria-live="polite"]'))
       .toHaveTextContent('Selected path: 0 → 0 → 1')
+  },
+}
+
+export const AnnotatedMove: Story = {
+  args: { example: 'annotated' },
+  parameters: {
+    docs: { description: { story: 'A PGN NAG annotation is displayed after the move; hover over it for its description.' } },
   },
 }
