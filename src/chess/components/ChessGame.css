@@ -1,0 +1,37 @@
+.chess-game {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  width: min(100%, 1440px);
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: clamp(1rem, 2vw, 2rem);
+}
+
+.chess-game__board {
+  width: min(100%, calc(100vh - 4rem));
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+.chess-game__move-tree {
+  min-width: 0;
+  max-height: calc(100vh - 4rem);
+  overflow: auto;
+}
+
+@media (max-width: 760px) {
+  .chess-game {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chess-game__board {
+    width: min(100%, calc(100vw - 2rem));
+  }
+
+  .chess-game__move-tree {
+    max-height: none;
+  }
+}
