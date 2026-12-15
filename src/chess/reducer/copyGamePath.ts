@@ -4,10 +4,7 @@ import type { PgnNodeData } from 'chessops/pgn'
 import { ChildNode, Node } from 'chessops/pgn'
 
 /** Copy only the nodes and child arrays along the path to the target. */
-function copyNodePath(
-  node: Node<PgnNodeData>,
-  path: number[],
-): { root: Node<PgnNodeData>; target: Node<PgnNodeData> } {
+function copyNodePath(node: Node<PgnNodeData>, path: number[]): { root: Node<PgnNodeData>; target: Node<PgnNodeData> } {
   const copy = node instanceof ChildNode
     ? new ChildNode(node.data)
     : new Node<PgnNodeData>()
@@ -33,10 +30,7 @@ function copyNodePath(
 }
 
 /** Copy the selected game's tree path and return the copied node at its end. */
-export function copyGamePath(
-  state: ChessState,
-  path: number[],
-): { state: ChessState; node: Node<PgnNodeData> } {
+export function copyGamePath(state: ChessState, path: number[]): { state: ChessState; node: Node<PgnNodeData> } {
   const gameIndex = state.cursor[0]
   const game = state.pgn[gameIndex]
 
