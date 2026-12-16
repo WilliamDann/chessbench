@@ -1,0 +1,7 @@
+@import "@fontsource-variable/eb-garamond/wght.css";
+@import "@fontsource-variable/eb-garamond/wght-italic.css";
+
+:root {
+  --chess-font-family: "EB Garamond Variable", Georgia, serif;
+  --chess-move-font-size: 1.2rem;
+}

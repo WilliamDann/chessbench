@@ -1,5 +1,7 @@
 import { NAGs } from "../NAG";
 
+import "./move.css";
+
 type Props = {
   symbol: number
 }

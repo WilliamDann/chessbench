@@ -1,27 +1,39 @@
+@import "./font.css";
+
 .move {
   display: inline-block;
-  padding: 0.15rem 0.3rem;
-  margin: 0.05rem;
+  vertical-align: baseline;
+  appearance: none;
+  padding: 0.05em 0.2em;
+  margin-inline: 0.06em;
   font: inherit;
+  font-family: var(--chess-font-family);
+  font-size: var(--chess-move-font-size);
+  font-style: normal;
+  font-variant-numeric: lining-nums;
+  line-height: 1.45;
 
   cursor: pointer;
-  border-radius: 0.25rem;
-  border: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
+  border: none;
+  border-radius: 0.2em;
 
-  background-color: color-mix(in srgb, CanvasText 5%, Canvas);
+  background-color: transparent;
   color: CanvasText;
-  transition: background-color 120ms ease;
+  transition: background-color 120ms ease, color 120ms ease;
 }
 
 .comment {
-  margin-inline-start: 0.25rem;
-  font-weight: normal;
+  margin-inline: 0.25em 0.35em;
+  font-family: var(--chess-font-family);
+  font-size: var(--chess-move-font-size);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
   white-space: pre-wrap;
 }
 
 .move-number {
-  font-variant-numeric: tabular-nums;
-  opacity: 0.7;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .move.selected,
@@ -36,16 +48,22 @@
 }
 
 .move:hover {
-  background-color: color-mix(in srgb, currentColor 12%, transparent);
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
 }
 
 .move:active {
-  background-color: color-mix(in srgb, currentColor 20%, transparent);
+  background-color: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.move:focus-visible {
+  outline: 1.5px solid color-mix(in srgb, currentColor 45%, transparent);
+  outline-offset: 1px;
 }
 
 .nag {
-  font-weight: bold;
-  padding: 0.5rem;
+  font-family: var(--chess-font-family);
+  font-weight: inherit;
+  margin-inline-start: 0.04em;
 }
 
 .nag.good {

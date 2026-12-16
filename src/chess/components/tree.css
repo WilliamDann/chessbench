@@ -1,6 +1,10 @@
+@import "./font.css";
+
 .move-tree {
   box-sizing: border-box;
   padding: 1rem;
+  font-family: var(--chess-font-family);
+  font-size: var(--chess-move-font-size);
 }
 
 .variation {
@@ -14,4 +18,66 @@
 
 .move-tree > .move {
   font-weight: bold;
+}
+
+.move-tree :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--chess-font-family);
+  font-style: normal;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.move-tree > :is(h1, h2, h3, h4, h5, h6):first-child {
+  margin-block-start: 0;
+}
+
+/* Chapter title */
+.move-tree h1 {
+  font-size: 2em;
+  line-height: 1.15;
+  text-align: center;
+  margin: 1.5rem 0 0.5rem;
+}
+
+/* Chapter subtitle / major section */
+.move-tree h2 {
+  font-size: 1.5em;
+  line-height: 1.2;
+  text-align: center;
+  margin: 1.25rem 0 0.5rem;
+}
+
+/* Section heading / game title (e.g. "White – Black") */
+.move-tree h3 {
+  font-size: 1.25em;
+  text-align: center;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.move-tree h3:has(+ h6) {
+  margin-block-end: 0.15rem;
+}
+
+/* Branch / variation heading (e.g. "A) 7...Nxd4!?") */
+.move-tree h4 {
+  font-size: 1.08em;
+  text-align: center;
+  margin: 1rem 0 0.4rem;
+}
+
+/* In-text subheading */
+.move-tree h5 {
+  font-size: 1em;
+  text-align: start;
+  margin: 1rem 0 0.25rem;
+}
+
+/* Game metadata / subtitle (e.g. "Prague 2021") */
+.move-tree h6 {
+  font-size: 0.875em;
+  font-weight: 400;
+  text-align: center;
+  margin: 0 0 0.75rem;
 }

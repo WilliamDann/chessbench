@@ -1,3 +1,5 @@
+@import "./font.css";
+
 .chessground {
   box-sizing: border-box;
   width: 100%;
@@ -5,6 +7,7 @@
   min-width: 0;
   min-height: 0;
   container-type: inline-size;
+  font-family: var(--chess-font-family);
 }
 
 .chessground__stage {
@@ -30,15 +33,18 @@
 }
 
 .cg-wrap coords {
+  font-family: var(--chess-font-family);
+  font-variant-numeric: lining-nums;
   font-size: clamp(12px, 3.4cqw, 32px);
   font-weight: 600;
+  opacity: 1;
 }
 
 .cg-wrap.orientation-white coords.ranks coord,
 .cg-wrap.orientation-white coords.files coord,
 .cg-wrap.orientation-black coords.ranks coord,
 .cg-wrap.orientation-black coords.files coord {
-  color: #888;
+  color: #000;
 }
 
 .cg-wrap coords.files {
