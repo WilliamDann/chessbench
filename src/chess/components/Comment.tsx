@@ -1,9 +1,12 @@
 
+import { memo } from 'react'
+import './comment.css'
+
 type Props = {
   text: string
 }
 
-export default function Comment({ text }: Props) {
+export function Comment({ text }: Props) {
 
   return (
     <div className="comment">
@@ -11,3 +14,5 @@ export default function Comment({ text }: Props) {
     </div>
   )
 }
+
+export default memo(Comment);
