@@ -5,8 +5,10 @@ import { memo } from 'react'
 import { samePath } from '../Path';
 import { useChessDispatch } from '../hooks/useChessDispatch';
 
-import './move.css'
 import { NAG } from './NAG';
+import Comment from './Comment'
+
+import './move.css'
 
 export type MoveProps = {
   node: ChildNode<PgnNodeData>
@@ -34,9 +36,7 @@ function Move({ node, path, moveNumber, turn, showMoveNumber }: MoveProps) {
         {showMoveNumber && <span className='move-number'>{moveLabel}</span>} {node.data.san}
         {node.data.nags?.map(nag => <NAG key={nag} symbol={nag} />)}
       </button>
-      {node.data.comments?.map((comment, index) =>
-        <span className='comment' key={`${index}-${comment}`}>{comment}</span>
-      )}
+      {node.data.comments?.map((text, idx) => <Comment key={`${idx}`} text={text} />)}
     </>
   )
 }

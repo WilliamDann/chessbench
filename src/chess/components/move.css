@@ -22,16 +22,6 @@
   transition: background-color 120ms ease, color 120ms ease;
 }
 
-.comment {
-  margin-inline: 0.25em 0.35em;
-  font-family: var(--chess-font-family);
-  font-size: var(--chess-move-font-size);
-  font-weight: 400;
-  font-style: normal;
-  line-height: 1.5;
-  white-space: pre-wrap;
-}
-
 .move-number {
   font-variant-numeric: lining-nums tabular-nums;
 }
