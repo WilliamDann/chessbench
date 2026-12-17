@@ -14,12 +14,12 @@ export function useChessActions() {
 
   return useMemo(() => {
     const appendComment = (value: string) => {
-      const { node } = getSelected(state)
-      if (!(node instanceof ChildNode)) return
+      const { game, node } = getSelected(state)
+      const comments = node instanceof ChildNode ? node.data.comments : game.comments
 
       dispatch({
         action: 'update',
-        data: { comments: [...(node.data.comments ?? []), value] },
+        data: { comments: [...(comments ?? []), value] },
       })
     }
 

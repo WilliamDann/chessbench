@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, fireEvent } from 'storybook/test'
+import { expect, fireEvent, userEvent } from 'storybook/test'
 
 import { ChessContext } from '../Context'
 import { useChessState } from '../hooks/useChessState'
@@ -11,6 +11,11 @@ const mainlinePgn = `[Event "Italian Game"]
 [Result "*"]
 
 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 *`
+
+const gameCommentPgn = `[Event "Annotated Game"]
+[Result "*"]
+
+{ An overview before the first move. } 1. e4 e5 2. Nf3 Nc6 *`
 
 const variationsPgn = `[Event "Lines and Variations"]
 [Result "*"]
@@ -127,5 +132,57 @@ export const BlackToMove: Story = {
   args: { pgn: blackToMovePgn },
   parameters: {
     docs: { description: { story: 'Move numbering follows the PGN FEN when the game starts with Black to move.' } },
+  },
+}
+
+export const WithGameComment: Story = {
+  args: { pgn: gameCommentPgn },
+  parameters: {
+    docs: { description: { story: 'A PGN comment at the start of a game renders before the first move and can be clicked to edit.' } },
+  },
+  play: async ({ canvasElement }) => {
+    const comment = canvasElement.querySelector('.comment')
+    const firstMove = canvasElement.querySelector('.move')
+    if (!comment || !firstMove)
+      throw new Error('Expected the starting comment and first move to render')
+
+    await expect(comment).toHaveTextContent('An overview before the first move.')
+    expect(comment.compareDocumentPosition(firstMove) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+
+    fireEvent.click(comment)
+
+    const editor = canvasElement.querySelector('.comment-editor .ProseMirror')
+    if (!editor) throw new Error('Expected the ProseMirror comment editor to open')
+    await expect(editor).toHaveTextContent('An overview before the first move.')
+  },
+}
+
+export const AddGameComment: Story = {
+  args: { pgn: mainlinePgn },
+  parameters: {
+    docs: { description: { story: 'Clicking the comment cursor at the start of a game opens a comment editor and inserts the saved comment before the first move.' } },
+  },
+  play: async ({ canvasElement }) => {
+    const cursor = canvasElement.querySelector('[aria-label="Add comment at start of game"]')
+    if (!cursor) throw new Error('Expected the start-of-game comment cursor to render')
+
+    fireEvent.click(cursor)
+
+    const editor = canvasElement.querySelector('.comment-editor .ProseMirror')
+    const saveButton = Array.from(canvasElement.querySelectorAll('.comment-editor__button'))
+      .find(button => button.textContent === 'Save')
+    if (!editor || !saveButton)
+      throw new Error('Expected the ProseMirror comment editor and Save button to render')
+
+    await userEvent.type(editor, 'Opening notes')
+    fireEvent.click(saveButton)
+
+    const comment = canvasElement.querySelector('.comment')
+    const firstMove = canvasElement.querySelector('.move')
+    if (!comment || !firstMove)
+      throw new Error('Expected the saved comment and first move to render')
+
+    await expect(comment).toHaveTextContent('Opening notes')
+    expect(comment.compareDocumentPosition(firstMove) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   },
 }

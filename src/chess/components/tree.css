@@ -20,6 +20,17 @@
   font-weight: bold;
 }
 
+.move-tree > .move-comment-cursor:only-child {
+  display: block;
+  width: 100%;
+  margin-inline: 0;
+}
+
+.move-tree > .move-comment-cursor:only-child::after {
+  left: 0;
+  transform: none;
+}
+
 .move-tree :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--chess-font-family);
   font-style: normal;

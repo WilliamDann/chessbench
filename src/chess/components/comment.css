@@ -63,3 +63,58 @@
   font: inherit;
   cursor: pointer;
 }
+
+.move-comment-cursor {
+  position: relative;
+  display: inline-block;
+  vertical-align: -0.15em;
+  appearance: none;
+  width: 0.45em;
+  height: 1.15em;
+  padding: 0;
+  margin-inline: -0.2em -0.05em;
+  border: none;
+  background: transparent;
+  color: CanvasText;
+  cursor: text;
+  z-index: 1;
+}
+
+.move-comment-cursor::after {
+  content: "";
+  position: absolute;
+  inset-block: 0.08em;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  border-radius: 1px;
+  background-color: currentColor;
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+
+.move-comment-cursor:hover::after,
+.move-comment-cursor:focus-visible::after {
+  opacity: 1;
+  animation: move-comment-cursor-blink 1s steps(1, end) infinite;
+}
+
+.move-comment-cursor:focus-visible {
+  outline: none;
+}
+
+@keyframes move-comment-cursor-blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  50.01%, 100% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .move-comment-cursor:hover::after,
+  .move-comment-cursor:focus-visible::after {
+    animation: none;
+  }
+}
