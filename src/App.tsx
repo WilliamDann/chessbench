@@ -14,12 +14,13 @@ import "dockview-react/dist/styles/dockview.css";
 
 import { ChessContext } from "./chess/Context";
 import Chessboard from "./chess/components/Chessboard";
+import GameSelector from "./chess/components/GameSelector";
 import MoveTree from "./chess/components/MoveTree";
 import { samplePgn } from "./chess/samplePgn";
 
 import "./App.css";
 
-const LAYOUT_STORAGE_KEY = "chessbench.layout.v1";
+const LAYOUT_STORAGE_KEY = "chessbench.layout.v2";
 
 function BoardPanel(_props: IDockviewPanelProps) {
   return (
@@ -37,6 +38,14 @@ function MoveTreePanel(_props: IDockviewPanelProps) {
   );
 }
 
+function GameSelectorPanel(_props: IDockviewPanelProps) {
+  return (
+    <section className="app-panel app-panel--games" aria-label="Games">
+      <GameSelector />
+    </section>
+  );
+}
+
 function PanelTab(props: IDockviewPanelHeaderProps) {
   return <DockviewDefaultTab {...props} hideClose />;
 }
@@ -44,6 +53,7 @@ function PanelTab(props: IDockviewPanelHeaderProps) {
 const panelComponents = {
   board: BoardPanel,
   moveTree: MoveTreePanel,
+  games: GameSelectorPanel,
 };
 
 function createDefaultLayout(api: DockviewApi) {
@@ -56,7 +66,7 @@ function createDefaultLayout(api: DockviewApi) {
     minimumHeight: 220,
   });
 
-  api.addPanel({
+  const moveTree = api.addPanel({
     id: "moveTree",
     component: "moveTree",
     title: "Move Tree",
@@ -68,8 +78,21 @@ function createDefaultLayout(api: DockviewApi) {
     },
   });
 
+  const games = api.addPanel({
+    id: "games",
+    component: "games",
+    title: "Games",
+    minimumWidth: 180,
+    minimumHeight: 140,
+    position: {
+      referencePanel: isNarrow ? moveTree : board,
+      direction: isNarrow ? "below" : "left",
+    },
+  });
+
   if (!isNarrow && api.width > 0) {
-    board.api.setSize({ width: Math.round(api.width * 0.56) });
+    games.api.setSize({ width: Math.max(200, Math.round(api.width * 0.22)) });
+    board.api.setSize({ width: Math.round(api.width * 0.46) });
   }
 
   board.api.setActive();
@@ -81,7 +104,7 @@ function restoreLayout(api: DockviewApi): boolean {
     if (!saved) return false;
 
     api.fromJSON(JSON.parse(saved) as SerializedDockview);
-    return api.panels.length > 0;
+    return Object.keys(panelComponents).every((id) => Boolean(api.getPanel(id)));
   } catch {
     return false;
   }

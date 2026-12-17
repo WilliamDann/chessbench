@@ -1,0 +1,102 @@
+.game-selector {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.35rem;
+  color: CanvasText;
+  font-family: "Noto Sans Variable", system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.game-selector__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.game-selector__item {
+  appearance: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 0.6rem;
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: none;
+  border-radius: 0.35rem;
+  background-color: transparent;
+  color: CanvasText;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 100ms ease, color 100ms ease;
+}
+
+.game-selector__item:hover {
+  background-color: color-mix(in srgb, CanvasText 8%, transparent);
+}
+
+.game-selector__item:active {
+  background-color: color-mix(in srgb, CanvasText 14%, transparent);
+}
+
+.game-selector__item:focus-visible {
+  outline: 1.5px solid color-mix(in srgb, CanvasText 55%, transparent);
+  outline-offset: -1px;
+}
+
+.game-selector__item.selected,
+.game-selector__item.selected:hover,
+.game-selector__item.selected:active {
+  background-color: Highlight;
+  color: HighlightText;
+}
+
+.game-selector__index {
+  min-width: 1.5ch;
+  text-align: end;
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, CanvasText 65%, Canvas);
+}
+
+.game-selector__content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.1rem;
+}
+
+.game-selector__title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-selector__meta {
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, CanvasText 68%, Canvas);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-selector__result {
+  font-size: 0.8em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, CanvasText 72%, Canvas);
+  white-space: nowrap;
+}
+
+.game-selector__item.selected .game-selector__index,
+.game-selector__item.selected .game-selector__meta,
+.game-selector__item.selected .game-selector__result {
+  color: HighlightText;
+}
