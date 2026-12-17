@@ -62,8 +62,16 @@ export default function Chessground({ fen, config, onMove }: Props) {
   useEffect(createApi, []);
   useEffect(update, [fen, config, onMove]);
 
+  const clearBounds = () => {
+    api.current?.state.dom.bounds.clear();
+  };
+
   return (
-    <div className="chessground">
+    <div
+      className="chessground"
+      onMouseDownCapture={clearBounds}
+      onTouchStartCapture={clearBounds}
+    >
       <div className="chessground__stage">
         <div className="chessground__board" ref={div} />
       </div>

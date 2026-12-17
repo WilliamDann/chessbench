@@ -21,6 +21,7 @@
     "@tauri-apps/api": "^2",
     "@tauri-apps/plugin-opener": "^2",
     "chessops": "^0.15.2",
+    "dockview-react": "^8.11.1",
     "prosemirror-example-setup": "^1.2.4",
     "prosemirror-markdown": "^1.14.2",
     "prosemirror-model": "^1.25.13",
