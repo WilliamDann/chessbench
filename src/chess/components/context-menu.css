@@ -1,0 +1,122 @@
+@import "./font.css";
+
+.move-context-menu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 12.5rem;
+  padding: 0.35rem;
+  border: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
+  border-radius: 0.45rem;
+  background-color: Canvas;
+  color: CanvasText;
+  box-shadow:
+    0 6px 20px color-mix(in srgb, CanvasText 16%, transparent),
+    0 1px 4px color-mix(in srgb, CanvasText 10%, transparent);
+  font-family: "Noto Sans Variable", system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  user-select: none;
+}
+
+.move-context-menu:focus {
+  outline: none;
+}
+
+.move-context-menu__nags {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.1rem 0.1rem 0.25rem;
+}
+
+.move-context-menu__nag-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(1.65rem, 1fr);
+  gap: 0.15rem;
+}
+
+.move-context-menu__nag {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.65rem;
+  padding: 0.1rem 0.2rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: CanvasText;
+  font-family: var(--chess-font-family);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 100ms ease, color 100ms ease, border-color 100ms ease;
+}
+
+.move-context-menu__nag:hover {
+  background-color: color-mix(in srgb, CanvasText 10%, transparent);
+}
+
+.move-context-menu__nag[aria-checked="true"] {
+  background-color: Highlight;
+  color: HighlightText;
+}
+
+.move-context-menu__nag[aria-checked="true"] .nag {
+  color: HighlightText;
+}
+
+.move-context-menu__nag .nag {
+  margin-inline-start: 0;
+}
+
+.move-context-menu__nag:focus-visible,
+.move-context-menu__item:focus-visible {
+  outline: 1.5px solid color-mix(in srgb, CanvasText 55%, transparent);
+  outline-offset: -1px;
+}
+
+.move-context-menu__separator {
+  height: 1px;
+  margin: 0.3rem 0.15rem;
+  background-color: color-mix(in srgb, CanvasText 14%, transparent);
+}
+
+.move-context-menu__item {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.35rem 0.55rem;
+  border: none;
+  border-radius: 0.28rem;
+  background: transparent;
+  color: CanvasText;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 100ms ease, color 100ms ease;
+}
+
+.move-context-menu__icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.move-context-menu__item:hover:not(:disabled) {
+  background-color: color-mix(in srgb, CanvasText 10%, transparent);
+}
+
+.move-context-menu__item:active:not(:disabled) {
+  background-color: color-mix(in srgb, CanvasText 16%, transparent);
+}
+
+.move-context-menu__item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

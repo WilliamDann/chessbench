@@ -1,10 +1,11 @@
 import { makeFen } from 'chessops/fen'
-import { parsePgn } from 'chessops/pgn'
+import { ChildNode, parsePgn } from 'chessops/pgn'
 import { expect, test } from 'vitest'
 
 import type { ChessState } from '../State'
 import { getSelected } from '../Path'
 import trim from './trim'
+import update from './update'
 
 const TEST_PGN = `
 [Event "First"]
@@ -67,6 +68,20 @@ test('trims after the selected position without changing other games or the inpu
   expect(next.pgn[1].moves.children.map(child => child.data.san)).toEqual(['d4'])
   expect(state.pgn[0].moves.children[0].children.map(child => child.data.san)).toEqual(['e5', 'c5'])
   expect(state.pgn[1].moves.children.map(child => child.data.san)).toEqual(['d4'])
+})
+
+test('trims before the selected position into a root node that accepts game comments', () => {
+  const state = makeTestState([0, 0])
+  const trimmed = trim(state, { action: 'trim', to: 'start' })
+
+  expect(trimmed.pgn[0].moves).not.toBeInstanceOf(ChildNode)
+
+  const updated = update(trimmed, {
+    action: 'update',
+    path: [0],
+    data: { comments: ['New starting position'] },
+  })
+  expect(updated.pgn[0].comments).toEqual(['New starting position'])
 })
 
 test('trims only the game selected by the cursor', () => {

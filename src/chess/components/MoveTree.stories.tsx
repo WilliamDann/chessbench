@@ -186,3 +186,130 @@ export const AddGameComment: Story = {
     expect(comment.compareDocumentPosition(firstMove) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   },
 }
+
+export const ContextMenuAnnotations: Story = {
+  args: { pgn: mainlinePgn },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Right-clicking a move selects it and opens a context menu for toggling NAG annotations and clearing them.',
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const findMove = (san: string) =>
+      Array.from(canvasElement.querySelectorAll('.move')).find(move =>
+        move.textContent?.includes(san),
+      )
+
+    const nf3 = findMove('Nf3')
+    if (!nf3) throw new Error('Expected Nf3 move to render')
+
+    fireEvent.contextMenu(nf3, { clientX: 120, clientY: 120 })
+
+    await expect(canvasElement.querySelector('[aria-live="polite"]'))
+      .toHaveTextContent('Selected path: 0 → 0 → 0 → 0')
+
+    const menu = document.querySelector('[role="menu"]')
+    if (!menu) throw new Error('Expected move context menu to open')
+
+    const clearButton = Array.from(menu.querySelectorAll<HTMLButtonElement>('[role="menuitem"]'))
+      .find(button => button.textContent === 'Clear annotations')
+    if (!clearButton) throw new Error('Expected Clear annotations button')
+    expect(clearButton).toBeDisabled()
+
+    const goodMove = menu.querySelector<HTMLButtonElement>('[aria-label="Good move"]')
+    const brilliantMove = menu.querySelector<HTMLButtonElement>('[aria-label="Very good or brilliant move"]')
+    const whiteAdvantage = menu.querySelector<HTMLButtonElement>('[aria-label="White has a moderate advantage"]')
+    if (!goodMove || !brilliantMove || !whiteAdvantage)
+      throw new Error('Expected NAG toggle buttons in context menu')
+
+    fireEvent.click(goodMove)
+    await expect(findMove('Nf3')).toHaveTextContent('2. Nf3!')
+    expect(clearButton).not.toBeDisabled()
+
+    fireEvent.click(brilliantMove)
+    await expect(findMove('Nf3')).toHaveTextContent('2. Nf3!!')
+
+    fireEvent.click(whiteAdvantage)
+    await expect(findMove('Nf3')).toHaveTextContent('2. Nf3!!±')
+
+    fireEvent.click(clearButton)
+    await expect(findMove('Nf3')).toHaveTextContent('2. Nf3')
+    expect(findMove('Nf3')?.textContent?.trim()).toBe('2. Nf3')
+    expect(document.querySelector('[role="menu"]')).toBeNull()
+  },
+}
+
+export const ContextMenuTrimActions: Story = {
+  args: { pgn: mainlinePgn },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Right-clicking a move exposes Trim before, Delete move, and Trim after actions.',
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const findMove = (san: string) =>
+      Array.from(canvasElement.querySelectorAll('.move')).find(move =>
+        move.textContent?.includes(san),
+      )
+
+    const findMenuItem = (label: string) =>
+      Array.from(document.querySelectorAll<HTMLButtonElement>('[role="menu"] [role="menuitem"]'))
+        .find(button => button.textContent?.trim() === label)
+
+    // Leaf move disables "Trim after" and closes on Escape
+    const bc5 = findMove('Bc5')
+    if (!bc5) throw new Error('Expected Bc5 leaf move')
+    fireEvent.contextMenu(bc5, { clientX: 120, clientY: 120 })
+
+    const trimAfterOnLeaf = findMenuItem('Trim after')
+    if (!trimAfterOnLeaf) throw new Error('Expected Trim after menu item')
+    expect(trimAfterOnLeaf).toBeDisabled()
+
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(document.querySelector('[role="menu"]')).toBeNull()
+
+    // Trim after Nc6
+    const nc6 = findMove('Nc6')
+    if (!nc6) throw new Error('Expected Nc6 move')
+    fireEvent.contextMenu(nc6, { clientX: 120, clientY: 120 })
+
+    const trimAfter = findMenuItem('Trim after')
+    if (!trimAfter) throw new Error('Expected Trim after menu item')
+    expect(trimAfter).not.toBeDisabled()
+    fireEvent.click(trimAfter)
+
+    expect(findMove('Bc4')).toBeUndefined()
+    expect(findMove('Bc5')).toBeUndefined()
+    expect(document.querySelector('[role="menu"]')).toBeNull()
+
+    // Trim before e5
+    const e5 = findMove('e5')
+    if (!e5) throw new Error('Expected e5 move')
+    fireEvent.contextMenu(e5, { clientX: 120, clientY: 120 })
+
+    const trimBefore = findMenuItem('Trim before')
+    if (!trimBefore) throw new Error('Expected Trim before menu item')
+    fireEvent.click(trimBefore)
+
+    expect(findMove('e4')).toBeUndefined()
+    expect(findMove('e5')).toBeUndefined()
+    expect(findMove('Nf3')).toBeDefined()
+    await expect(canvasElement.querySelector('[aria-live="polite"]'))
+      .toHaveTextContent('Selected path: 0')
+
+    // Delete move Nf3
+    const nf3 = findMove('Nf3')
+    if (!nf3) throw new Error('Expected Nf3 move after trim before')
+    fireEvent.contextMenu(nf3, { clientX: 120, clientY: 120 })
+
+    const deleteMove = findMenuItem('Delete move')
+    if (!deleteMove) throw new Error('Expected Delete move menu item')
+    fireEvent.click(deleteMove)
+
+    expect(canvasElement.querySelectorAll('.move')).toHaveLength(0)
+  },
+}

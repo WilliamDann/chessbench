@@ -1,7 +1,8 @@
 import type { ChessState } from "../State";
 import type { ChessActionOf } from "./Reducer";
 
-import { setStartingPosition } from 'chessops/pgn'
+import type { PgnNodeData } from 'chessops/pgn'
+import { Node, setStartingPosition } from 'chessops/pgn'
 import { getSelected } from "../Path";
 import { copyGamePath } from './copyGamePath'
 
@@ -15,9 +16,12 @@ function trimBefore(state: ChessState): ChessState {
     headers.set('SetUp', '1')
   else headers.delete('SetUp')
 
+  const moves = new Node<PgnNodeData>()
+  moves.children = [...node.children]
+
   const gameIndex = state.cursor[0]!
   const pgn = [...state.pgn]
-  pgn[gameIndex] = { ...game, headers, moves: node }
+  pgn[gameIndex] = { ...game, headers, moves }
 
   return { ...state, pgn, cursor: [gameIndex] }
 }
