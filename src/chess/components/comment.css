@@ -2,9 +2,64 @@
 .comment {
   display: inline;
   margin-inline: 0.25em 0.35em;
+  padding: 0.05em 0.15em;
+  border-radius: 0.2em;
   font-family: var(--chess-font-family);
   font-size: var(--chess-move-font-size);
   font-weight: 400;
   font-style: normal;
   line-height: 1.5;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.comment:hover {
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+/* markdown-rendered blocks */
+.comment :is(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+}
+
+.comment :is(h1, h2, h3, h4, h5, h6) {
+  font-size: inherit;
+  font-weight: 700;
+}
+
+/* a single-block comment stays inline with the move text */
+.comment > :only-child {
+  display: inline;
+}
+
+.comment code {
+  font-family: monospace;
+}
+
+.comment-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-block: 0.5rem;
+  font-family: var(--chess-font-family);
+  font-size: var(--chess-move-font-size);
+  font-style: normal;
+}
+
+.comment-editor .ProseMirror {
+  box-sizing: border-box;
+  min-height: 4rem;
+  max-height: 40vh;
+  overflow: auto;
+}
+
+.comment-editor__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.comment-editor__button {
+  font: inherit;
+  cursor: pointer;
 }

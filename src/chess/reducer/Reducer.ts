@@ -25,7 +25,7 @@ export type ChessAction =
   | { action: 'reorder', toIndex: number }
 
   | { action: 'header', key: string, value: string | undefined }
-  | { action: 'update', data: Partial<PgnNodeData> }
+  | { action: 'update', data: Partial<PgnNodeData>, path?: ChessPath }
 
 export type ChessActionOf<T extends ChessAction['action']> =
   Extract<ChessAction, { action: T }>;

@@ -22,3 +22,16 @@ test('returns the original state when no move is selected', () => {
 
   expect(update(state, { action: 'update', data: { comments: ['A note'] } })).toBe(state)
 })
+
+test('updates data at an explicit path without changing the cursor', () => {
+  const state = makeTestState([0, 0], '[Event "Test"]\n\n1. e4 e5 *')
+  const next = update(state, {
+    action: 'update',
+    path: [0, 0, 0],
+    data: { comments: ['Reply'] },
+  })
+
+  expect(next.pgn[0]?.moves.children[0]?.children[0]?.data).toEqual({ san: 'e5', comments: ['Reply'] })
+  expect(state.pgn[0]?.moves.children[0]?.children[0]?.data).toEqual({ san: 'e5' })
+  expect(next.cursor).toEqual([0, 0])
+})

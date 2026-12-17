@@ -172,3 +172,20 @@ export const CommentedMove: Story = {
     await expect(move.contains(comment)).toBe(false)
   },
 }
+
+export const AddComment: Story = {
+  args: { example: 'e4' },
+  parameters: {
+    docs: { description: { story: 'Hovering the end of a move reveals a comment cursor; clicking it opens a blank comment editor.' } },
+  },
+  play: async ({ canvasElement }) => {
+    const cursor = canvasElement.querySelector('.move-comment-cursor')
+    if (!cursor) throw new Error('Expected the comment cursor control to render')
+
+    fireEvent.click(cursor)
+
+    const editor = canvasElement.querySelector('.comment-editor .ProseMirror')
+    if (!editor) throw new Error('Expected a blank ProseMirror comment editor to open')
+    await expect(editor).toHaveTextContent('')
+  },
+}
