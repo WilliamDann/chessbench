@@ -1,0 +1,62 @@
+.app-info-panel {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 1rem 1.25rem;
+  overflow: auto;
+  color: rgb(33, 33, 33);
+  font-family: "Noto Sans Variable", system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.app-info-panel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.app-info-panel p {
+  margin: 0 0 0.75rem;
+  color: rgba(33, 33, 33, 0.8);
+}
+
+.app-info-panel__meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0.75rem 0;
+}
+
+.app-info-panel__meta dt {
+  font-weight: 600;
+  color: rgba(33, 33, 33, 0.7);
+}
+
+.app-info-panel__meta dd {
+  margin: 0;
+}
+
+.app-info-panel__action {
+  appearance: none;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 0.3rem;
+  background-color: #f3f3f3;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 100ms ease;
+}
+
+.app-info-panel__action:hover {
+  background-color: #e6e6e6;
+}
+
+.app-info-panel__action:active {
+  background-color: #dcdcdc;
+}
+
+.app-info-panel__action:focus-visible {
+  outline: 1.5px solid rgba(0, 0, 0, 0.55);
+  outline-offset: 1px;
+}

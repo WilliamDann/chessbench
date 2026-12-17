@@ -58,6 +58,9 @@ export default defineConfig(() => ({
             instances: [{ browser: 'chromium' }],
           },
         },
+        optimizeDeps: {
+          include: ['@tauri-apps/api/core', '@tauri-apps/api/window'],
+        },
       },
     ],
   },
